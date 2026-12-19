@@ -36,10 +36,22 @@ def main() -> int:
     root = Path(__file__).resolve().parents[1]
     cfg = yaml.safe_load((root / args.config).read_text(encoding="utf-8"))
     model_path = root / cfg["model"]
-    # Для .pt Ultralytics скачает небольшую yolo11n-модель при первом запуске.
+    # Для .pt сохраняем скачанную модель в models/, а не в домашний кэш.
     # NCNN-каталог, напротив, должен существовать заранее.
     if str(model_path).endswith("_model") and not model_path.exists():
         raise SystemExit(f"NCNN-модель не найдена: {model_path}")
+    if not model_path.exists() and model_path.suffix == ".pt":
+        model_path.parent.mkdir(parents=True, exist_ok=True)
+        import os
+        os.environ.setdefault("YOLO_CONFIG_DIR", str(root / ".yolo"))
+        import urllib.request
+        url = "https://github.com/ultralytics/assets/releases/download/v8.3.0/yolo11n.pt"
+        print(f"Скачиваю модель в {model_path} ...")
+        try:
+            urllib.request.urlretrieve(url, model_path)
+        except Exception as exc:
+            raise SystemExit(f"Не удалось скачать модель: {exc}") from exc
+        
     model = YOLO(str(model_path))
     use_picamera = args.camera == "picamera"
     if args.camera == "auto":
