@@ -1,0 +1,5 @@
+ultralytics>=8.3.0
+PyYAML>=6.0
+numpy>=1.24
+opencv-python>=4.8.0
+# На Raspberry Pi можно использовать apt-пакет python3-opencv и python3-picamera2.

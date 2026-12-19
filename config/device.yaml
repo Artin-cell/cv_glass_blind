@@ -1,0 +1,10 @@
+model: models/yolo11n.pt
+camera_width: 640
+camera_height: 480
+imgsz: 416
+confidence: 0.40
+frame_skip: 2
+cooldown_s: 3.0
+max_people_per_report: 3
+headless: false
+# Для NCNN укажите каталог, например models/yolo11n_ncnn_model
