@@ -25,7 +25,10 @@ cat <<EOF
   pip cache:  $CACHE
   YOLO cache: $ROOT/.yolo
 
-Запуск:
+Запуск в bash/zsh:
   source "$VENV/bin/activate"
   python "$ROOT/src/app.py" --camera webcam
+
+Запуск в fish (активация не нужна):
+  "$VENV/bin/python" "$ROOT/src/app.py" --camera webcam
 EOF

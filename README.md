@@ -26,6 +26,20 @@ source .venv/bin/activate
 python src/app.py --camera webcam
 ```
 
+Если у вас shell **fish**, не используйте `source .venv/bin/activate` — этот файл рассчитан на bash. Запускайте Python из окружения напрямую:
+
+```fish
+.venv/bin/python src/app.py --camera webcam
+```
+
+Либо активируйте окружение командами fish:
+
+```fish
+set -gx VIRTUAL_ENV "$PWD/.venv"
+fish_add_path "$VIRTUAL_ENV/bin"
+python src/app.py --camera webcam
+```
+
 Скрипт использует `.venv`, `.cache/pip` и `.yolo` внутри проекта. Это предотвращает заполнение системного раздела `/` большими CUDA-пакетами. На Windows используйте отдельную установку CPU PyTorch с pytorch.org, затем `pip install -r requirements.txt`.
 
 При первом запуске Ultralytics скачает небольшую модель `yolo11n.pt`. Она будет сохранена в локальном каталоге проекта `.yolo`, а сам файл модели — в `models/`. Если камера не открылась, попробуйте другой индекс: `--camera-index 1`. Нажмите **Esc** для выхода. Для запуска без окна используйте `--headless`.
